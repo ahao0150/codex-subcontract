@@ -1,0 +1,31 @@
+{
+  "name": "codex-subcontract",
+  "version": "2.0.1",
+  "description": "契约模式。先明确文件归属和验收标准，经用户批量或逐人确认模型与推理强度后，由当前 Codex 主会话派发原生子智能体，收齐回执后验收。",
+  "license": "MIT",
+  "keywords": [
+    "codex",
+    "contract",
+    "parallel",
+    "契约模式",
+    "并行开发"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "契约模式",
+    "shortDescription": "先审批契约，再并行开发和验收",
+    "longDescription": "在对话内审批契约和模型。主会话分批派发原生子智能体，派发后结束本轮，收到完成通知后补位或验收。",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "composerIcon": "./assets/contract.svg",
+    "logo": "./assets/contract.svg",
+    "brandColor": "#0E766A",
+    "defaultPrompt": [
+      "使用契约模式拆分当前任务，先让我审批分工和模型，再在本会话派发原生子智能体并行实现。"
+    ]
+  },
+  "mcpServers": "./.mcp.json"
+}

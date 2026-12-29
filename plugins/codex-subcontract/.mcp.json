@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "contract_review": { "command": "node", "args": ["./scripts/server.mjs"], "cwd": ".", "enabled": true }
+  }
+}

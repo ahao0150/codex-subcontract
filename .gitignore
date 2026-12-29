@@ -1,0 +1,8 @@
+.codex/contracts/
+node_modules/
+*.log
+review-screens/
+work/contract-*/
+__pycache__/
+.env
+.env.*

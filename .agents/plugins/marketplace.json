@@ -1,0 +1,12 @@
+{
+  "name": "subcontract-local",
+  "interface": { "displayName": "本地契约插件" },
+  "plugins": [
+    {
+      "name": "codex-subcontract",
+      "source": { "source": "local", "path": "./plugins/codex-subcontract" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Developer Tools"
+    }
+  ]
+}
