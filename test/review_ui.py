@@ -29,8 +29,19 @@ def check(browser, n, inline):
             page.goto('http://127.0.0.1:8765/')
             page.set_content('<iframe width="100%" height="890" sandbox="allow-scripts"></iframe>')
             page.evaluate("""v=>{
+              window.trace = [];
+              window.rejected = [];
               window.addEventListener('message',e=>{
                 const x=e.data;
+                if(e.source!==document.querySelector('iframe').contentWindow)return;
+                // postMessage 保留值为 undefined 的属性。必须在序列化之前检查字段是否存在。
+                const notification=x.method.startsWith('ui/notifications/');
+                const validId=typeof x.id==='string'||Number.isInteger(x.id);
+                if(x.jsonrpc!=='2.0'||(notification?Object.hasOwn(x,'id'):!validId)){
+                  window.rejected.push([x.method,Object.keys(x),typeof x.id]);
+                  return;
+                }
+                window.trace.push(x.method);
                 const send=data=>e.source.postMessage({jsonrpc:'2.0',...data},'*');
                 if(x.method==='ui/initialize')send({id:x.id,result:{hostCapabilities:{message:{}}}});
                 if(x.method==='ui/notifications/initialized')send({method:'ui/notifications/tool-result',params:{_meta:{contract:v}}});
@@ -40,6 +51,11 @@ def check(browser, n, inline):
             page.locator("iframe").evaluate("(el,html)=>el.srcdoc=html",(root / "card.html").read_text(encoding="utf8"))
             card = page.frame_locator("iframe")
         try:
+            if not inline:
+                page.wait_for_function("rejected.length || trace.includes('ui/notifications/size-changed')")
+                rejected = page.evaluate('rejected')
+                assert not rejected, rejected
+                assert page.evaluate('trace.slice(0,2)') == ['ui/initialize','ui/notifications/initialized']
             card.locator('#yes:enabled').wait_for()
             assert not page.evaluate("window.last")
             assert card.locator('#map button').count() == n
@@ -78,6 +94,9 @@ def check(browser, n, inline):
             card.locator('#no' if n==10 else '#yes').click()
             page.wait_for_function('!!window.last')
             msg = page.evaluate("window.last")
+            if not inline:
+                assert not page.evaluate("rejected")
+                assert page.evaluate("trace.filter(m=>m==='ui/message').length") == 1
             prefix = ('拒绝契约 ' if n==10 else '同意在当前会话派发子智能体 ')+'demo #'+view['code']
             assert msg.startswith(prefix), msg
             if n==128:

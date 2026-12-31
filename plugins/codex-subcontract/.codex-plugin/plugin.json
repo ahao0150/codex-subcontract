@@ -1,6 +1,6 @@
 {
   "name": "codex-subcontract",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "契约模式。先明确文件归属和验收标准，经用户批量或逐人确认模型与推理强度后，由当前 Codex 主会话派发原生子智能体，收齐回执后验收。",
   "license": "MIT",
   "keywords": [

@@ -2218,7 +2218,10 @@
       let serial=0,host,remoteOrigin='*';
       const pending=new Map();
       function post(method,params,id){
-        window.parent.postMessage({jsonrpc:'2.0',method,params,id},remoteOrigin);
+        // 结构化克隆会保留 id: undefined，而 JSON-RPC 通知必须完全省略 id。
+        const message = {jsonrpc:'2.0',method,params};
+        if(id !== undefined)message.id=id;
+        window.parent.postMessage(message,remoteOrigin);
       }
       function rpc(method,params){
         const id=++serial;
@@ -2245,7 +2248,7 @@
         if(window.openai?.sendFollowUpMessage)return window.openai.sendFollowUpMessage({prompt:text,title:action==='reject'?'拒绝契约':'确认在当前会话派发'});
         return rpc('ui/message',{role:'user',content:[{type:'text',text}]});
       }
-      rpc('ui/initialize',{protocolVersion:'2026-01-26',appInfo:{name:'contract-review',version:'2.0.1'},appCapabilities:{}})
+      rpc('ui/initialize',{protocolVersion:'2026-01-26',appInfo:{name:'contract-review',version:'2.0.2'},appCapabilities:{}})
         .then(h=>{
           host=h;
           post('ui/notifications/initialized',{});

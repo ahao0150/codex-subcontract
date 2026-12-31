@@ -5,7 +5,7 @@ import { ensure, resolveFile } from './files.mjs';
 import { proposal, decide, advance, status, merge } from './dispatch.mjs';
 
 export const resource = {
-  uri: 'ui://contract-review/v2.html',
+  uri: 'ui://contract-review/v2.0.2.html',
   name: '契约审批',
   mimeType: 'text/html;profile=mcp-app',
 };

@@ -14,7 +14,7 @@ function handle(method, p) {
           ? p.protocolVersion
           : '2025-11-25',
         capabilities: { tools: {}, resources: {} },
-        serverInfo: { name: 'contract_review', version: '2.0.1' },
+        serverInfo: { name: 'contract_review', version: '2.0.2' },
       };
     case 'ping':
       return {};
@@ -23,11 +23,12 @@ function handle(method, p) {
     case 'resources/templates/list':
       return { resourceTemplates: [] };
     case 'resources/read':
-      if (p.uri !== resource.uri) throw new Error('资源不存在');
+      // 旧卡片重试时仍会请求原资源地址。
+      if (p.uri !== resource.uri && p.uri !== 'ui://contract-review/v2.html') throw new Error('资源不存在');
       return {
         contents: [
           {
-            uri: resource.uri,
+            uri: p.uri,
             mimeType: resource.mimeType,
             text: readCard(),
             _meta: { ui: { prefersBorder: false, csp: { connectDomains: [], resourceDomains: [] } } },
